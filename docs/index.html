@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1c2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Cloud Pop Express</title>
+    <meta
+      name="description"
+      content="Cloud Pop Express is a fast browser clicker where you pop a drifting cloud orb, chain combos, and buy upgrades."
+    >
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">GitHub Pages Edition</p>
+          <h1>Cloud Pop Express</h1>
+          <p class="lede">
+            Pop the drifting cloud orb, stretch your combo, catch golden bonus drops, and build a tiny storm of stars.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p>
+            This version is fully static, so it can be hosted directly on <code>github.io</code> from the
+            <code>docs/</code> folder.
+          </p>
+          <button id="resetProgress" class="ghost-button" type="button">Reset Progress</button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="stage-card">
+          <div class="mobile-toolbar">
+            <button id="mobileShopToggle" class="mobile-pill-button" type="button" aria-expanded="false" aria-controls="shopPanel">
+              Upgrades
+            </button>
+            <button id="mobileResetButton" class="mobile-pill-button mobile-pill-button--ghost" type="button">
+              Reset
+            </button>
+          </div>
+
+          <div class="stage-hud">
+            <article class="metric-card">
+              <span class="metric-label">Stars</span>
+              <strong class="metric-value" id="starsValue">0</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Combo</span>
+              <strong class="metric-value" id="comboValue">x1</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Tap</span>
+              <strong class="metric-value" id="tapValue">1</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Auto</span>
+              <strong class="metric-value" id="autoValue">0/s</strong>
+            </article>
+          </div>
+
+          <div class="canvas-shell">
+            <canvas id="gameCanvas" aria-label="Cloud Pop Express playfield"></canvas>
+            <div class="stage-overlay">
+              <div class="status-chip" id="statusText">
+                Tap the cloud orb, keep your combo alive, and use upgrades to scale faster.
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span>Mouse and touch friendly.</span>
+            <span>Portrait works, landscape gives more room.</span>
+            <span id="saveState">Autosave armed.</span>
+          </div>
+        </section>
+
+        <aside class="shop-card" id="shopPanel" aria-label="Upgrade shop">
+          <div class="shop-drawer-handle" aria-hidden="true"></div>
+          <section class="stats-block">
+            <h2>Run Stats</h2>
+            <dl class="stats-grid">
+              <div class="stat-row">
+                <dt>Best combo</dt>
+                <dd id="bestComboValue">1</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Lifetime stars</dt>
+                <dd id="lifetimeValue">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Combo time</dt>
+                <dd id="comboTimeValue">1.1s</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Orb size</dt>
+                <dd id="orbSizeValue">Base</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="shop-block">
+            <div class="shop-header">
+              <h2>Upgrades</h2>
+              <p>Spend stars to scale your click power and retention.</p>
+            </div>
+            <div id="upgradeList" class="upgrade-list"></div>
+          </section>
+        </aside>
+      </main>
+
+      <button id="floatingUpgradeButton" class="floating-upgrade-button" type="button" aria-expanded="false" aria-controls="shopPanel">
+        Upgrades
+      </button>
+      <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+      <section class="notes-grid">
+        <article class="note-card">
+          <h3>Quick Loop</h3>
+          <p>Immediate interaction works well for browser play, so the orb is live the moment the page loads.</p>
+        </article>
+        <article class="note-card">
+          <h3>Deploy Ready</h3>
+          <p>This build has no engine export step. Push the repo and point GitHub Pages at <code>docs/</code>.</p>
+        </article>
+        <article class="note-card">
+          <h3>Next Upgrade</h3>
+          <p>Add your own art, sound, title screen, and CrazyGames SDK hooks before submitting anywhere public.</p>
+        </article>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#0b1b2b"/>
+  <circle cx="108" cy="128" r="44" fill="#87efac"/>
+  <circle cx="148" cy="108" r="34" fill="#d3f9df"/>
+  <circle cx="162" cy="144" r="28" fill="#fef08a"/>
+  <text x="128" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#f8fafc">POP</text>
+</svg>

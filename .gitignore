@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+
+# Godot
+.godot/
+
+# Unity
+Library/
+Logs/
+Obj/
+Temp/
+UserSettings/
+MemoryCaptures/
+
+# Node and local tooling
+node_modules/
+npm-debug.log*
